@@ -1,0 +1,507 @@
+{
+  "title": "Researcher Integrity & Quality Evaluation Rubric",
+  "scale": {
+    "4": "Exemplary / verified clean with positive evidence",
+    "3": "Good / nothing adverse found in a reasonable check",
+    "2": "Neutral or unverifiable (check done, nothing conclusive)",
+    "1": "Concern (pattern or evidence that warrants explanation)",
+    "0": "Serious red flag (documented adverse finding)"
+  },
+  "bands": [
+    {
+      "min": 85,
+      "verdict": "CLEAR",
+      "verdict_ar": "سليم",
+      "meaning": "proceed; record needs no special caution"
+    },
+    {
+      "min": 70,
+      "verdict": "CLEAR WITH NOTES",
+      "verdict_ar": "سليم مع ملاحظات",
+      "meaning": "proceed; document flagged items"
+    },
+    {
+      "min": 50,
+      "verdict": "ENHANCED DUE DILIGENCE",
+      "verdict_ar": "تدقيق معمّق",
+      "meaning": "run the deep checks (CRediT audit, direct PubPeer read, reference-network mapping) before any decision"
+    },
+    {
+      "min": 0,
+      "verdict": "DO NOT PROCEED",
+      "verdict_ar": "لا تمضِ دون تحقيق",
+      "meaning": "do not proceed without investigation"
+    }
+  ],
+  "override_verdict": "BLOCK — investigate",
+  "override_verdict_ar": "إيقاف — يلزم التحقيق",
+  "key_principle": "Bibliometric anomalies (velocity, concentration, out-of-field authorship) are screening signals, NOT findings. Only formal notices (retraction, expression of concern, institutional finding) or a demonstrated citation ring constitute evidence of misconduct. Always separate \"suspicion-shaped\" from \"suspicion-proven\".",
+  "domains": [
+    {
+      "id": "D1",
+      "name": "Formal Integrity Record",
+      "name_ar": "السجل الرسمي للنزاهة"
+    },
+    {
+      "id": "D2",
+      "name": "Citation Profile Forensics",
+      "name_ar": "تحليل ملف الاستشهادات"
+    },
+    {
+      "id": "D3",
+      "name": "Authorship & Collaboration Practices",
+      "name_ar": "ممارسات التأليف والتعاون"
+    },
+    {
+      "id": "D4",
+      "name": "Venue Quality",
+      "name_ar": "جودة أوعية النشر"
+    },
+    {
+      "id": "D5",
+      "name": "Record Coherence & Expertise",
+      "name_ar": "اتساق السجل والخبرة"
+    },
+    {
+      "id": "D6",
+      "name": "Open Science & Reproducibility",
+      "name_ar": "العلم المفتوح وقابلية التكرار"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "1.1",
+      "domain": "D1",
+      "name": "Retraction history",
+      "name_ar": "سجل السحب",
+      "weight": 8,
+      "anchors": {
+        "4": "no retractions, verified",
+        "2": "error-only retraction, explained, unrelated to integrity",
+        "0": "retraction for misconduct (fabrication, plagiarism, overlap, authorship abuse)"
+      },
+      "evidence": "Crossref API: works?filter=update-type:retraction&query.author=<name>; match given names — surname-only matches cause false positives",
+      "method": "auto"
+    },
+    {
+      "id": "1.2",
+      "domain": "D1",
+      "name": "Corrections & expressions of concern density",
+      "name_ar": "كثافة التصحيحات وإبداء القلق",
+      "weight": 5,
+      "anchors": {
+        "4": "none",
+        "2": "isolated corrections",
+        "0": "repeated EsC/corrections in core work"
+      },
+      "evidence": "Crossref update-type filter (corrected/withdrawn); publisher notices",
+      "method": "auto"
+    },
+    {
+      "id": "1.3",
+      "domain": "D1",
+      "name": "PubPeer post-publication commentary",
+      "name_ar": "تعليقات ما بعد النشر في PubPeer",
+      "weight": 7,
+      "anchors": {
+        "4": "no threads",
+        "2": "threads exist but resolved/benign",
+        "0": "serious unresolved manipulation/plagiarism threads"
+      },
+      "evidence": "pubpeer.com search per name; site-scoped web search as fallback if PubPeer blocks crawlers (record the limitation)",
+      "method": "llm"
+    },
+    {
+      "id": "1.4",
+      "domain": "D1",
+      "name": "Editorial sanctions",
+      "name_ar": "العقوبات التحريرية",
+      "weight": 5,
+      "anchors": {
+        "4": "none",
+        "2": "journal-level concerns noted",
+        "0": "publication ban / board removal / institutional finding"
+      },
+      "evidence": "Retraction Watch Database (retractionwatch.com); publisher notices; institutional announcements",
+      "method": "llm"
+    },
+    {
+      "id": "2.1",
+      "domain": "D2",
+      "name": "Citation velocity vs career stage",
+      "name_ar": "سرعة الاستشهادات مقابل المرحلة المهنية",
+      "weight": 5,
+      "anchors": {
+        "4": "steady growth consistent with field norms",
+        "2": "uneven but explainable (e.g., one major survey)",
+        "0": "majority of lifetime citations arrive within ~2 years with no career explanation"
+      },
+      "evidence": "Google Scholar year-by-year citation table; compute share of lifetime citations in the last 24 months",
+      "method": "auto"
+    },
+    {
+      "id": "2.2",
+      "domain": "D2",
+      "name": "Citation concentration",
+      "name_ar": "تركّز الاستشهادات",
+      "weight": 4,
+      "anchors": {
+        "4": "broadly distributed",
+        "2": "top-3 papers hold 30–50%",
+        "0": ">50% in 1–2 papers"
+      },
+      "evidence": "Scholar profile; share of total citations held by top-3 papers",
+      "method": "auto"
+    },
+    {
+      "id": "2.3",
+      "domain": "D2",
+      "name": "Self-citation & cluster autocitation (ring test)",
+      "name_ar": "الاستشهاد الذاتي والعنقودي (اختبار الحلقة)",
+      "weight": 5,
+      "anchors": {
+        "4": "citing works are external and independent",
+        "2": "moderate mutual citation inside a collaboration network",
+        "0": "substantial share of citers come from the same author cluster — the citation-ring signature"
+      },
+      "evidence": "Semantic Scholar citations endpoint for the 2–3 top papers; classify each citing work’s authors against the cluster roster",
+      "method": "auto"
+    },
+    {
+      "id": "2.4",
+      "domain": "D2",
+      "name": "Citing-source diversity",
+      "name_ar": "تنوع مصادر الاستشهاد",
+      "weight": 3,
+      "anchors": {
+        "4": "citers span many journals/countries/fields",
+        "2": "citers concentrated in one genre or region",
+        "0": "citers dominated by one network"
+      },
+      "evidence": "Semantic Scholar/OpenAlex citing works: distinct venues and countries",
+      "method": "auto"
+    },
+    {
+      "id": "2.5",
+      "domain": "D2",
+      "name": "Venue-gaming signals",
+      "name_ar": "مؤشرات التلاعب بأوعية النشر",
+      "weight": 3,
+      "anchors": {
+        "4": "none",
+        "2": "heavy reliance on citation-attracting survey/special-issue genre",
+        "0": "evidence of coordinated review/special-issue boosting"
+      },
+      "evidence": "Check publication venues for special-issue stacking and editor-linked citation patterns",
+      "method": "llm"
+    },
+    {
+      "id": "3.1",
+      "domain": "D3",
+      "name": "Authorship position pattern",
+      "name_ar": "نمط موقع المؤلف",
+      "weight": 5,
+      "anchors": {
+        "4": "varied positions consistent with real contribution",
+        "2": "systematic middle/gift positions on work outside own specialty",
+        "0": "documented gift/ghost authorship"
+      },
+      "evidence": "Author-list positions across the last 5 years of papers; compare with stated expertise",
+      "method": "auto"
+    },
+    {
+      "id": "3.2",
+      "domain": "D3",
+      "name": "Contribution statements (CRediT)",
+      "name_ar": "بيانات المساهمة (CRediT)",
+      "weight": 4,
+      "anchors": {
+        "4": "CRediT present and specific",
+        "2": "not stated (check unverifiable)",
+        "0": "statements absent where journal requires them, or contradicted"
+      },
+      "evidence": "Read CRediT/author-contribution sections of the 5–10 most-cited recent papers",
+      "method": "llm"
+    },
+    {
+      "id": "3.3",
+      "domain": "D3",
+      "name": "Topic span vs field of training",
+      "name_ar": "نطاق الموضوعات مقابل مجال التخصص",
+      "weight": 4,
+      "anchors": {
+        "4": "authorships sit inside trained specialty",
+        "2": "some out-of-field guest slots",
+        "0": "conveyor-belt authorship across unrelated fields with no explanatory role"
+      },
+      "evidence": "Map PhD field → publication topics over time",
+      "method": "llm"
+    },
+    {
+      "id": "3.4",
+      "domain": "D3",
+      "name": "Fixed co-author cluster across unrelated fields",
+      "name_ar": "عنقود ثابت من المؤلفين المشاركين عبر مجالات غير مترابطة",
+      "weight": 4,
+      "anchors": {
+        "4": "collaborations vary with topic",
+        "2": "one stable cluster recurring across topics",
+        "0": "single cluster producing assembly-line output across unrelated fields"
+      },
+      "evidence": "Co-occurrence matrix of co-authors across the publication list",
+      "method": "auto"
+    },
+    {
+      "id": "3.5",
+      "domain": "D3",
+      "name": "Gift/ghost authorship evidence",
+      "name_ar": "أدلة التأليف الإهدائي/الخفي",
+      "weight": 3,
+      "anchors": {
+        "4": "none",
+        "2": "pattern suggestive but unproven",
+        "0": "documented (contact co-authors / institutional findings)"
+      },
+      "evidence": "Institutional findings, COPE cases, co-author statements",
+      "method": "llm"
+    },
+    {
+      "id": "4.1",
+      "domain": "D4",
+      "name": "Venue legitimacy",
+      "name_ar": "مشروعية وعاء النشر",
+      "weight": 5,
+      "anchors": {
+        "4": "established indexed journals",
+        "2": "mix incl. borderline outlets",
+        "0": "predatory-listed venues"
+      },
+      "evidence": "Scopus/WoS indexing; DOAJ; Beall-derived lists (use as heuristic only); journal profile on publisher site",
+      "method": "auto"
+    },
+    {
+      "id": "4.2",
+      "domain": "D4",
+      "name": "Special-issue / guest-edited concentration",
+      "name_ar": "تركّز الأعداد الخاصة/المحرّرة من ضيوف",
+      "weight": 4,
+      "anchors": {
+        "4": "normal journal mix",
+        "2": "heavy special-issue reliance",
+        "0": "entire record in citation-attracting guest issues run by collaborators"
+      },
+      "evidence": "Inspect venue type of each paper (regular issue vs special issue)",
+      "method": "llm"
+    },
+    {
+      "id": "4.3",
+      "domain": "D4",
+      "name": "Venue integrity climate",
+      "name_ar": "مناخ النزاهة في أوعية النشر",
+      "weight": 3,
+      "anchors": {
+        "4": "venues with clean retraction rates",
+        "2": "venues with elevated retraction rates",
+        "0": "venues under investigation / mass-retraction events"
+      },
+      "evidence": "Retraction Watch per-journal statistics; Crossref journal-level retraction counts",
+      "method": "auto"
+    },
+    {
+      "id": "4.4",
+      "domain": "D4",
+      "name": "Venue fit to topic",
+      "name_ar": "ملاءمة الوعاء للموضوع",
+      "weight": 3,
+      "anchors": {
+        "4": "on-topic venues",
+        "2": "occasional scope stretch",
+        "0": "serial out-of-scope publication (salami/gaming pattern)"
+      },
+      "evidence": "Compare paper topic with journal scope",
+      "method": "llm"
+    },
+    {
+      "id": "5.1",
+      "domain": "D5",
+      "name": "Progressive expertise narrative",
+      "name_ar": "تطور سردي للخبرة",
+      "weight": 5,
+      "anchors": {
+        "4": "clear trajectory from training → independence",
+        "2": "partial pivot, explainable",
+        "0": "no narrative link between record and any expertise"
+      },
+      "evidence": "CV / ORCID / Scholar profile reading",
+      "method": "llm"
+    },
+    {
+      "id": "5.2",
+      "domain": "D5",
+      "name": "Out-of-field moves justified",
+      "name_ar": "تبرير التحولات خارج التخصص",
+      "weight": 5,
+      "anchors": {
+        "4": "each pivot anchored in a stated role (supervision, grant, clinical need)",
+        "2": "plausible but unstated",
+        "0": "no plausible role"
+      },
+      "evidence": "Paper acknowledgments, funding statements, affiliation history",
+      "method": "llm"
+    },
+    {
+      "id": "6.1",
+      "domain": "D6",
+      "name": "Data & code availability",
+      "name_ar": "إتاحة البيانات والشيفرة",
+      "weight": 4,
+      "anchors": {
+        "4": "artifacts deposited and reusable",
+        "2": "\"available on request\" only",
+        "0": "claims data exists but never provided"
+      },
+      "evidence": "Paper data-availability statements; try the repositories",
+      "method": "llm"
+    },
+    {
+      "id": "6.2",
+      "domain": "D6",
+      "name": "Replication / reuse of artifacts",
+      "name_ar": "تكرار/إعادة استخدام المخرجات",
+      "weight": 3,
+      "anchors": {
+        "4": "artifacts independently reused",
+        "2": "no reuse traceable",
+        "0": "failed replication documented"
+      },
+      "evidence": "Citations referencing code/data; repository forks",
+      "method": "llm"
+    },
+    {
+      "id": "6.3",
+      "domain": "D6",
+      "name": "Preregistration where field-normed",
+      "name_ar": "التسجيل المسبق حيث يكون معتادًا",
+      "weight": 3,
+      "anchors": {
+        "4": "preregistered where expected",
+        "2": "not field-normed (score neutral)",
+        "0": "clinical/systematic claims without registration"
+      },
+      "evidence": "OSF/ClinicalTrials.gov/PROSPERO where applicable",
+      "method": "llm"
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "R1",
+      "text": "A retraction for misconduct (fabrication, falsification, plagiarism, unauthorized authorship changes) on any paper where the person is an author — not merely shares a surname with a retracted author.",
+      "text_ar": "سحب بسبب سوء سلوك على ورقة يكون الشخص مؤلفًا فيها",
+      "auto": true
+    },
+    {
+      "id": "R2",
+      "text": "Institutional finding of misconduct naming the person (ORI, university committee, national integrity body).",
+      "text_ar": "قرار مؤسسي بثبوت سوء سلوك يسمّي الشخص",
+      "auto": false
+    },
+    {
+      "id": "R3",
+      "text": "The person appears in a documented paper-mill case (publisher announcements, retraction notices naming a mill).",
+      "text_ar": "ظهور الشخص في قضية موثقة لمصانع الأوراق",
+      "auto": false
+    },
+    {
+      "id": "R4",
+      "text": "Citation-ring evidence: a substantial share of citers of the person’s key papers are authored by the person’s own cluster (ring test >15–20% cluster-authored citers of mega-reviews is where I would investigate).",
+      "text_ar": "دليل على حلقة استشهاد",
+      "auto": true
+    },
+    {
+      "id": "R5",
+      "text": "An unresolved PubPeer thread alleging image manipulation or large-scale plagiarism on the person’s core papers, unaddressed for >6 months.",
+      "text_ar": "سلسلة PubPeer غير محلولة عن تلاعب بالصور أو انتحال واسع",
+      "auto": false
+    },
+    {
+      "id": "R6",
+      "text": "Undisclosed conflict: person reviews/edits venues where their cluster publishes while their own metrics depend on those venues.",
+      "text_ar": "تعارض مصالح غير مُفصح عنه",
+      "auto": false
+    },
+    {
+      "id": "R7",
+      "text": "Identity ambiguity: adverse records CANNOT be attributed to this person because of shared names — resolve identity FIRST; do not score on ambiguity. (This is a caution flag, not proof of misconduct.)",
+      "text_ar": "غموض الهوية: لا يمكن نسبة السجلات السلبية للشخص",
+      "auto": true
+    }
+  ],
+  "evidence_sources": [
+    {
+      "check": "Retractions",
+      "tool": "Crossref REST API",
+      "how": "api.crossref.org/works?filter=update-type:retraction&query.author=<name> (read JSON, match given names)",
+      "pitfalls": "Surname-only matching produces false positives (common Arabic family names especially); always verify given name + field + affiliation"
+    },
+    {
+      "check": "Corrections / EsC",
+      "tool": "Crossref REST API",
+      "how": "filter=update-type:corrected,update-type:withdrawn",
+      "pitfalls": "Notices are often paywalled at the publisher"
+    },
+    {
+      "check": "Post-publication critique",
+      "tool": "PubPeer",
+      "how": "pubpeer.com search per author name; fallback: web search site:pubpeer.com <name>",
+      "pitfalls": "PubPeer blocks crawlers — search-engine coverage is partial; say so in the record"
+    },
+    {
+      "check": "Retraction news & mill cases",
+      "tool": "Retraction Watch Database",
+      "how": "retractionwatch.com (searchable database; CSV mirror is usually Cloudflare-walled)",
+      "pitfalls": "Coverage lags publisher notices by days–weeks"
+    },
+    {
+      "check": "Citation network (ring test)",
+      "tool": "Semantic Scholar API",
+      "how": "api.semanticscholar.org/graph/v1/paper/DOI:<doi>/citations?fields=authors,title&limit=1000",
+      "pitfalls": "Full citing list may exceed the limit — paginate with offset; classify each citing paper’s authors against the cluster roster"
+    },
+    {
+      "check": "Citation networks (alt)",
+      "tool": "OpenAlex API",
+      "how": "api.openalex.org/works/<doi>/cited_by or related works",
+      "pitfalls": "Author disambiguation imperfect"
+    },
+    {
+      "check": "Reference lists",
+      "tool": "Crossref REST API",
+      "how": "works/<doi> → \"reference\" array (only when the publisher deposited it)",
+      "pitfalls": "Some publishers deposit few or no refs — check \"reference-count\""
+    },
+    {
+      "check": "Scholar profile",
+      "tool": "Google Scholar",
+      "how": "Profile page: year-by-year citations, paper list, duplicates",
+      "pitfalls": "Scholar over-counts and duplicates entries; it is a lead generator, not a record"
+    },
+    {
+      "check": "Venue quality",
+      "tool": "DOAJ / Scopus / WoS Master Journal List",
+      "how": "Check indexing claims per journal",
+      "pitfalls": "Predatory-list heuristics are contested — use as a signal, verify the journal directly"
+    },
+    {
+      "check": "Authorship standards",
+      "tool": "CRediT statements in papers; COPE guidance",
+      "how": "Read contribution sections; compare with author positions",
+      "pitfalls": "Statements are self-reported"
+    },
+    {
+      "check": "Identity resolution",
+      "tool": "ORCID",
+      "how": "orcid.org — confirm the person’s ORCID before attributing ANY adverse record",
+      "pitfalls": "Most researchers have no ORCID — fall back to affiliation + field + co-authors triangulation"
+    }
+  ]
+}

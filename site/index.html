@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Researcher Integrity Rubric</title>
+<meta name="description" content="A weighted rubric and scoring form for screening a researcher's public record for research-integrity risk.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><span class="mark" aria-hidden="true">⚖</span>
+      <span data-i18n="title">Researcher Integrity Rubric</span></div>
+    <nav role="tablist">
+      <button role="tab" data-tab="rubric" aria-selected="true" data-i18n="tab_rubric">Rubric</button>
+      <button role="tab" data-tab="score" data-i18n="tab_score">Score a researcher</button>
+      <button role="tab" data-tab="method" data-i18n="tab_method">Method &amp; agent</button>
+    </nav>
+    <button id="lang" class="ghost" aria-label="Switch language">العربية</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- RUBRIC -->
+  <section id="tab-rubric" class="tab">
+    <div class="hero">
+      <h1 data-i18n="hero_h">A triage rubric for research integrity</h1>
+      <p data-i18n="hero_p">23 weighted criteria in six domains, scored 0–4 to a total out of 100, plus seven red flags that override the score. It flags records that need investigation. It does not, by itself, prove misconduct.</p>
+      <p class="principle" id="principle"></p>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3 data-i18n="scale_h">Score scale</h3><ol class="scale" id="scale" reversed start="4"></ol></div>
+      <div class="card"><h3 data-i18n="bands_h">Verdict bands</h3><ul class="bands" id="bands"></ul></div>
+    </div>
+    <div id="rubric-domains"></div>
+    <h2 data-i18n="flags_h">Red-flag overrides</h2>
+    <p class="muted" data-i18n="flags_p">Any YES forces the verdict to BLOCK, regardless of the score.</p>
+    <div id="rubric-flags" class="flags"></div>
+    <h2 data-i18n="sources_h">Evidence sources</h2>
+    <div class="table-scroll"><table class="sources" id="sources"></table></div>
+  </section>
+
+  <!-- SCORE -->
+  <section id="tab-score" class="tab" hidden>
+    <div class="score-head">
+      <div>
+        <label class="lbl" for="who" data-i18n="who">Researcher (for your own reference)</label>
+        <input id="who" type="text" autocomplete="off" placeholder="Name · ORCID">
+        <p class="muted small" data-i18n="privacy">Everything stays in this browser. Nothing you type or import is uploaded.</p>
+      </div>
+      <div class="actions">
+        <label class="btn"><input type="file" id="import" accept=".json,application/json" hidden><span data-i18n="import">Load agent report (.json)</span></label>
+        <button class="btn ghost" id="export" data-i18n="export">Export JSON</button>
+        <button class="btn ghost" id="print" data-i18n="print">Print / PDF</button>
+        <button class="btn ghost" id="reset" data-i18n="reset">Clear</button>
+      </div>
+    </div>
+    <div id="import-msg" class="msg" hidden></div>
+
+    <div class="layout">
+      <div id="form"></div>
+      <aside class="summary" aria-live="polite">
+        <div class="total"><span id="total">0</span><small>/ 100</small></div>
+        <div class="meter"><div id="meter-fill"></div><div id="meter-range"></div></div>
+        <div id="verdict" class="verdict">—</div>
+        <p id="verdict-sub" class="small muted"></p>
+        <dl class="mini">
+          <dt data-i18n="scored">Scored</dt><dd id="n-scored">0 / 23</dd>
+          <dt data-i18n="review">Needs review</dt><dd id="n-review">0</dd>
+        </dl>
+        <div id="domain-bars"></div>
+      </aside>
+    </div>
+
+    <h2 data-i18n="flags_h">Red-flag overrides</h2>
+    <div id="flag-form" class="flags"></div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="tab-method" class="tab" hidden>
+    <article class="prose">
+      <h1 data-i18n="m_h">Method and the evaluation agent</h1>
+      <p data-i18n="m_p1">The rubric can be filled by hand, or drafted by an open-source Python agent that runs on your own machine and writes a private report. You then load that report here to review and adjust every score.</p>
+      <h2 data-i18n="m_auto">What the agent computes from data</h2>
+      <ul id="auto-list"></ul>
+      <h2 data-i18n="m_llm">What Claude drafts (for a reviewer to confirm)</h2>
+      <ul id="llm-list"></ul>
+      <h2 data-i18n="m_rules">Rules built into the agent</h2>
+      <ul>
+        <li data-i18n="r1">Identity is fixed by ORCID or OpenAlex ID. Name search only lists candidates for you to confirm.</li>
+        <li data-i18n="r2">Retractions and notices are matched to the person's own DOIs, never by surname.</li>
+        <li data-i18n="r3">Screening signals (velocity, concentration, out-of-field authorship) never score below 1 automatically. A 0 needs a documented finding.</li>
+        <li data-i18n="r4">The agent checks whether the OpenAlex profile mixes namesakes (disconnected co-author communities in different fields) and lists other profiles with the same name (red flag R7).</li>
+        <li data-i18n="r5">Every score is tagged as computed, Claude draft, or needs reviewer. A partial run is reported as INCOMPLETE with its possible range, not as a verdict.</li>
+      </ul>
+      <h2 data-i18n="m_run">Running it</h2>
+<pre><code>pip install -r requirements.txt
+python -m agent.evaluate --find "Full Name"        # list candidates
+python -m agent.evaluate --id 0000-0001-2345-6789   # ORCID or OpenAlex id
+python -m agent.evaluate --id 0000-0001-2345-6789 --no-llm  # data only, no API key needed</code></pre>
+      <p data-i18n="m_out">Output: report.json (load it on the Score tab), report.html and the original workbook filled in, in a local reports/ folder.</p>
+      <h2 data-i18n="m_lim">Limitations</h2>
+      <ul>
+        <li data-i18n="l1">Bibliometric databases have gaps and author-disambiguation errors.</li>
+        <li data-i18n="l2">PubPeer blocks crawlers; it has to be read by a person.</li>
+        <li data-i18n="l3">Predatory-venue lists are contested; venue signals are heuristics.</li>
+        <li data-i18n="l4">Always separate suspicion-shaped from suspicion-proven when you write up a result.</li>
+      </ul>
+    </article>
+  </section>
+</main>
+<footer class="wrap foot small muted" data-i18n="foot">Triage instrument for hiring, promotion, collaboration and reviewer decisions. Not a finding of misconduct.</footer>
+<script src="app.js"></script>
+</body>
+</html>
