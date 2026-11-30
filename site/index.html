@@ -43,6 +43,17 @@
 
   <!-- SCORE -->
   <section id="tab-score" class="tab" hidden>
+    <form class="lookup card" id="lookup" autocomplete="off">
+      <label class="lbl" for="q" data-i18n="find_h">Find a researcher</label>
+      <div class="qrow">
+        <input id="q" type="search" placeholder="ORCID, OpenAlex ID (A…) or name" aria-describedby="find-p">
+        <button class="btn" id="go" type="submit" data-i18n="search">Search</button>
+        <button class="btn ghost" id="stop" type="button" hidden data-i18n="stop">Stop</button>
+      </div>
+      <p class="muted small" id="find-p" data-i18n="find_p">Your browser queries OpenAlex, Crossref and Semantic Scholar directly. No server, no API key, and the results stay on this device. A name search only lists candidates: confirm the right person by affiliation, field and ORCID.</p>
+      <div id="cands"></div>
+      <div id="progress" class="progress small" aria-live="polite" hidden></div>
+    </form>
     <div class="score-head">
       <div>
         <label class="lbl" for="who" data-i18n="who">Researcher (for your own reference)</label>
@@ -81,20 +92,22 @@
   <section id="tab-method" class="tab" hidden>
     <article class="prose">
       <h1 data-i18n="m_h">Method and the evaluation agent</h1>
-      <p data-i18n="m_p1">The rubric can be filled by hand, or drafted by an open-source Python agent that runs on your own machine and writes a private report. You then load that report here to review and adjust every score.</p>
-      <h2 data-i18n="m_auto">What the agent computes from data</h2>
+      <p data-i18n="m_p1">Search for a researcher on the Score tab. Your browser pulls the public record from OpenAlex, Crossref and Semantic Scholar and computes 10 criteria and 3 red flags. The other 13 criteria need human judgement; the page gathers the evidence and links for each one, and you set the score.</p>
+      <h2 data-i18n="m_auto">Computed from data (in your browser)</h2>
       <ul id="auto-list"></ul>
-      <h2 data-i18n="m_llm">What Claude drafts (for a reviewer to confirm)</h2>
+      <h2 data-i18n="m_llm">Scored by the reviewer, with evidence gathered for you</h2>
       <ul id="llm-list"></ul>
+      <p data-i18n="m_opt">Optional: the Python agent in the repository does the same checks offline, reads Retraction Watch reasons from its CSV export, and can have Claude draft the 13 judgement criteria (needs an Anthropic API key). Its report.json loads here too. Neither is required to use this site.</p>
       <h2 data-i18n="m_rules">Rules built into the agent</h2>
       <ul>
         <li data-i18n="r1">Identity is fixed by ORCID or OpenAlex ID. Name search only lists candidates for you to confirm.</li>
         <li data-i18n="r2">Retractions and notices are matched to the person's own DOIs, never by surname.</li>
         <li data-i18n="r3">Screening signals (velocity, concentration, out-of-field authorship) never score below 1 automatically. A 0 needs a documented finding.</li>
         <li data-i18n="r4">The agent checks whether the OpenAlex profile mixes namesakes (disconnected co-author communities in different fields) and lists other profiles with the same name (red flag R7).</li>
-        <li data-i18n="r5">Every score is tagged as computed, Claude draft, or needs reviewer. A partial run is reported as INCOMPLETE with its possible range, not as a verdict.</li>
+        <li data-i18n="r5">Every score is tagged as computed or needs reviewer. Until all 23 are set, the result shows INCOMPLETE with its possible range, not a verdict.</li>
+        <li data-i18n="r6">The open APIs do not give retraction reasons, so any retraction sets R1 to REVIEW, never YES. A reviewer reads the notice.</li>
       </ul>
-      <h2 data-i18n="m_run">Running it</h2>
+      <h2 data-i18n="m_run">Running the Python agent (optional)</h2>
 <pre><code>pip install -r requirements.txt
 python -m agent.evaluate --find "Full Name"        # list candidates
 python -m agent.evaluate --id 0000-0001-2345-6789   # ORCID or OpenAlex id
@@ -111,6 +124,7 @@ python -m agent.evaluate --id 0000-0001-2345-6789 --no-llm  # data only, no API 
   </section>
 </main>
 <footer class="wrap foot small muted" data-i18n="foot">Triage instrument for hiring, promotion, collaboration and reviewer decisions. Not a finding of misconduct.</footer>
+<script src="screen.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

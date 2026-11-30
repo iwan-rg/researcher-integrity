@@ -6,12 +6,18 @@ A triage tool for screening a researcher's public record for research-integrity 
 
 It flags records that need investigation. **It does not prove misconduct.**
 
+**Live site:** https://iwan-rg.github.io/researcher-integrity/ — search by name, ORCID or OpenAlex ID on the
+*Score a researcher* tab. No install, no server, no API key.
+
 Two parts:
 
 | Part | What it does | Where it runs |
 |---|---|---|
-| `agent/` | Python agent: pulls OpenAlex, Crossref, Retraction Watch and Semantic Scholar data, computes 10 criteria, and has Claude draft the 13 judgement criteria. Writes a private report. | Your machine |
-| `site/` | Static website: the rubric, plus a scoring form that loads the agent's `report.json` in the browser so a reviewer can confirm or change every score. Nothing is uploaded. | GitHub Pages (public, no personal data) |
+| `site/` | Static website: the rubric, and a scoring form with **in-browser screening** (`screen.js`). The browser queries OpenAlex, Crossref and Semantic Scholar directly (all allow cross-origin requests), computes the 10 data criteria and R1/R4/R7, and gathers evidence and links for the 13 judgement criteria, which the reviewer scores. Results stay in the browser (localStorage); export to JSON or print to PDF. | GitHub Pages (public, no personal data stored) |
+| `agent/` | Optional Python agent with the same checks, plus Retraction Watch reasons from the CSV export, and Claude drafting of the 13 judgement criteria (needs `ANTHROPIC_API_KEY`). Writes a private report whose `report.json` loads on the site. | Your machine |
+
+The browser version cannot read Retraction Watch *reasons* (they are not in the open APIs), so any retraction
+sets R1 to REVIEW rather than YES, and 1.1 to 1 until a reviewer reads the notice.
 
 ## Setup
 

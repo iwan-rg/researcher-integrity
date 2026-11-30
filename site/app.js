@@ -16,28 +16,38 @@
     who: "الباحث (لمرجعك الخاص)", privacy: "كل شيء يبقى في هذا المتصفح، ولا يُرفع أي شيء تكتبه أو تستورده.",
     import: "تحميل تقرير الوكيل (‎.json)", export: "تصدير JSON", print: "طباعة / PDF", reset: "مسح",
     scored: "المُقيَّم", review: "يحتاج مراجعة", m_h: "المنهجية ووكيل التقييم",
-    m_p1: "يمكن تعبئة المعيار يدويًا، أو أن يعدّ مسودته وكيل بايثون مفتوح المصدر يعمل على جهازك ويكتب تقريرًا خاصًا، ثم تحمّل التقرير هنا لمراجعة كل درجة وتعديلها.",
-    m_auto: "ما يحسبه الوكيل من البيانات", m_llm: "ما يكتب Claude مسودته (ويؤكده المراجع)", m_rules: "قواعد مدمجة في الوكيل",
+    m_p1: "ابحث عن الباحث في تبويب التقييم. يجلب متصفحك السجل العام من OpenAlex وCrossref وSemantic Scholar ويحسب 10 معايير و3 إشارات حمراء. أما المعايير الـ13 الأخرى فتحتاج إلى تقدير بشري؛ تجمع الصفحة الأدلة والروابط لكل منها، وأنت تضع الدرجة.",
+    m_auto: "يُحسب من البيانات (في متصفحك)", m_llm: "يقدّره المراجع، مع أدلة مجمّعة له", m_rules: "قواعد مدمجة في الأداة",
+    m_opt: "اختياري: وكيل بايثون في المستودع يُجري الفحوص نفسها دون اتصال، ويقرأ أسباب السحب من ملف Retraction Watch، ويمكنه أن يجعل Claude يكتب مسودة المعايير الـ13 (يتطلب مفتاح Anthropic API). يمكن تحميل تقريره report.json هنا أيضًا. لا يلزم أي منهما لاستخدام الموقع.",
+    r6: "لا تعطي الواجهات المفتوحة سبب السحب، لذا فأي سحب يجعل R1 «مراجعة» لا «نعم»، ويقرأ المراجع الإشعار.",
+    find_h: "ابحث عن باحث", search: "بحث", stop: "إيقاف", screen: "فحص هذا الملف",
+    find_p: "يستعلم متصفحك من OpenAlex وCrossref وSemantic Scholar مباشرة، بلا خادم ولا مفتاح API، وتبقى النتائج على هذا الجهاز. البحث بالاسم يعرض المرشحين فقط: تأكد من الشخص الصحيح عبر الجهة والتخصص وORCID.",
+    none_found: "لم يُعثر على ملف مطابق في OpenAlex.", searching: "جارٍ البحث…", works: "عمل", cites: "استشهاد",
+    screened: "اكتمل الفحص. حُسبت 10 معايير؛ قدّر المعايير الـ13 الموسومة «يحتاج مراجعًا» من الأدلة المعروضة تحت كل منها.",
+    evidence: "الأدلة", judge_note: "معيار تقديري: ضع الدرجة من الأدلة أدناه.", llmd: "مسودة Claude", stopped: "توقف الفحص.",
     r1: "تُحدَّد الهوية عبر ORCID أو معرّف OpenAlex، والبحث بالاسم يعرض المرشحين فقط لتؤكد أنت.",
     r2: "تُطابَق حالات السحب والإشعارات مع معرّفات DOI الخاصة بالشخص، لا باسم العائلة.",
     r3: "مؤشرات الفرز (السرعة، التركّز، التأليف خارج التخصص) لا تنزل آليًا عن 1؛ الصفر يتطلب دليلًا موثقًا.",
     r4: "يتحقق الوكيل مما إذا كان ملف OpenAlex يخلط بين أشخاص متشابهي الأسماء، ويعرض الملفات الأخرى بالاسم نفسه (الإشارة R7).",
-    r5: "كل درجة موسومة: محسوبة، أو مسودة Claude، أو تحتاج مراجعًا. والتشغيل الجزئي يُعرض «غير مكتمل» مع نطاقه المحتمل.",
-    m_run: "التشغيل", m_out: "المخرجات: report.json (حمّله في تبويب التقييم) وreport.html والمصنف الأصلي معبّأً، في مجلد reports محلي.",
+    r5: "كل درجة موسومة: محسوبة أو تحتاج مراجعًا. وحتى تُضبط الـ23 كلها تظهر النتيجة «غير مكتمل» مع نطاقها المحتمل لا حكمًا.",
+    m_run: "تشغيل وكيل بايثون (اختياري)", m_out: "المخرجات: report.json (حمّله في تبويب التقييم) وreport.html والمصنف الأصلي معبّأً، في مجلد reports محلي.",
     m_lim: "القيود", l1: "لقواعد البيانات الببليومترية ثغرات وأخطاء في تمييز المؤلفين.", l2: "PubPeer يحجب الزواحف، فيجب أن يقرأه شخص.",
     l3: "قوائم المجلات المفترسة محل خلاف؛ مؤشرات أوعية النشر استدلالية.", l4: "افصل دائمًا بين «ما يشبه الشبهة» و«الشبهة المُثبتة» عند كتابة النتيجة.",
     foot: "أداة فرز لقرارات التوظيف والترقية والتعاون والتحكيم، وليست حكمًا بسوء السلوك.",
     weight: "الوزن", notes: "الملاحظات والأدلة", how: "طريقة التحقق", anchors: "مرتكزات الدرجة", blank: "—",
     incomplete: "غير مكتمل", range: "النطاق المحتمل", neutral: "لو كانت كلها محايدة (2)",
     imported: "تم تحميل تقرير الوكيل. راجع الدرجات الموسومة قبل الاعتماد عليها.", bad: "هذا الملف ليس تقرير وكيل صالحًا.",
-    auto: "محسوب", llm: "مسودة Claude", manual: "يحتاج مراجعًا", confirm_reset: "مسح كل الدرجات والملاحظات؟",
+    auto: "محسوب", llm: "تقدير المراجع", manual: "يحتاج مراجعًا", confirm_reset: "مسح كل الدرجات والملاحظات؟",
     override: "تجاوزته الإشارة", band_of: "نطاق المعيار",
   };
   const EN = {
     weight: "weight", notes: "Notes & evidence", how: "How to check", anchors: "Score anchors", blank: "—",
     incomplete: "INCOMPLETE", range: "Possible range", neutral: "if all blanks were neutral (2)",
     imported: "Agent report loaded. Review the tagged scores before relying on them.", bad: "That file is not a valid agent report.",
-    auto: "computed", llm: "Claude draft", manual: "needs reviewer", confirm_reset: "Clear all scores and notes?",
+    auto: "computed", llm: "reviewer judgement", llmd: "Claude draft", manual: "needs reviewer",
+    screen: "Screen this profile", none_found: "No matching OpenAlex profile.", searching: "Searching…", works: "works", cites: "citations",
+    screened: "Screening done. 10 criteria computed; score the 13 tagged “needs reviewer” from the evidence shown under each.",
+    evidence: "Evidence", judge_note: "Judgement criterion: score it from the evidence below.", stopped: "Screening stopped.", confirm_reset: "Clear all scores and notes?",
     override: "overridden by", band_of: "Rubric band",
   };
   const VERDICT_CLASS = { "CLEAR": "v-CLEAR", "CLEAR WITH NOTES": "v-NOTES", "ENHANCED DUE DILIGENCE": "v-EDD", "DO NOT PROCEED": "v-DNP" };
@@ -61,7 +71,7 @@
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || blank(); } catch { return blank(); }
   }
-  function blank() { return { who: "", criteria: {}, flags: {}, researcher: null, meta: null }; }
+  function blank() { return { who: "", criteria: {}, flags: {}, researcher: null, meta: null, evidence: {} }; }
   function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 
   // ---------- scoring (mirrors agent/scoring.py and the workbook formulas)
@@ -106,7 +116,7 @@
     $("#auto-list").innerHTML = R.criteria.filter((c) => c.method === "auto").map((c) => `<li><b>${c.id}</b> ${esc(nm(c))}</li>`).join("");
     $("#llm-list").innerHTML = R.criteria.filter((c) => c.method === "llm").map((c) => `<li><b>${c.id}</b> ${esc(nm(c))}</li>`).join("");
   }
-  const methodTag = (m) => m === "auto" ? `<span class="tagm">${t("auto")}</span>` : m === "llm" || m === "llm-draft" ? `<span class="tagm llm">${t("llm")}</span>` : m === "manual-needed" ? `<span class="tagm manual">${t("manual")}</span>` : "";
+  const methodTag = (m) => m === "auto" ? `<span class="tagm">${t("auto")}</span>` : m === "llm" ? `<span class="tagm llm">${t("llm")}</span>` : m === "llm-draft" ? `<span class="tagm llm">${t("llmd")}</span>` : m === "manual-needed" ? `<span class="tagm manual">${t("manual")}</span>` : "";
 
   // ---------- score tab
   function renderForm() {
@@ -118,6 +128,7 @@
       return `<div class="srow ${v.needs_review ? "review" : ""}" data-id="${c.id}">
         <div class="srow-h"><div class="nm"><span class="id">${c.id}</span>${esc(nm(c))} <span class="small muted">· ${t("weight")} ${c.weight}</span>${methodTag(v.method)}</div>
         <div class="seg" role="radiogroup" aria-label="${esc(c.name)}">${opts}</div></div>
+        ${evidenceBlock(c.id)}
         <details><summary>${t("anchors")}</summary>${["4", "2", "0"].map((k) => `<div><b>${k}</b> = ${esc(c.anchors[k] || "")}</div>`).join("")}<div class="muted"><b>${t("how")}:</b> ${esc(c.evidence)}</div></details>
         <textarea aria-label="${t("notes")} ${c.id}" placeholder="${t("notes")}">${esc(v.note || "")}</textarea></div>`;
     }).join("")).join("");
@@ -127,6 +138,15 @@
         <select aria-label="${f.id}">${FLAG_VALUES.map((x) => `<option ${x === v.value ? "selected" : ""}>${x}</option>`).join("")}</select></div>`;
     }).join("");
     update();
+  }
+
+  function evidenceBlock(id) {
+    const e = (state.evidence || {})[id];
+    if (!e) return "";
+    const lines = (e.lines || []).map((l) => `<li>${esc(l)}</li>`).join("");
+    const table = e.table && e.table.length ? `<table class="evt">${e.table.map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table>` : "";
+    const links = (e.links || []).map(([l, u]) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>` : "").join("");
+    return `<details class="evid" open><summary>${t("evidence")}</summary><ul>${lines}</ul>${table}${links ? `<div class="evl">${links}</div>` : ""}</details>`;
   }
 
   function update() {
@@ -172,6 +192,9 @@
     });
     $("#who").addEventListener("input", (e) => { state.who = e.target.value; save(); });
     $("#import").addEventListener("change", onImport);
+    $("#lookup").addEventListener("submit", onSearch);
+    $("#cands").addEventListener("click", onScreen);
+    $("#stop").addEventListener("click", () => ctrl && ctrl.abort());
     $("#export").addEventListener("click", onExport);
     $("#print").addEventListener("click", () => window.print());
     $("#reset").addEventListener("click", () => { if (confirm(t("confirm_reset"))) { state = blank(); save(); renderForm(); msg(""); } });
@@ -186,6 +209,16 @@
       try {
         const rep = JSON.parse(rd.result);
         if (rep.schema !== "rie-report/1" || !rep.criteria || !rep.flags) throw new Error("schema");
+        applyReport(rep);
+        const idn = (rep.identity?.notes || []).map((n) => `<br><b>R7:</b> ${esc(n)}`).join("");
+        msg(`${t("imported")}${rep.summary ? `<br>${esc(rep.summary)}` : ""}${idn}`, idn ? "warn" : "");
+      } catch { msg(t("bad"), "err"); }
+      e.target.value = "";
+    };
+    rd.readAsText(f);
+  }
+
+  function applyReport(rep) {
         const crit = {};
         for (const c of R.criteria) {
           const v = rep.criteria[c.id];
@@ -196,14 +229,57 @@
         const flags = {};
         for (const fl of R.red_flags) { const v = rep.flags[fl.id]; if (v) flags[fl.id] = { value: FLAG_VALUES.includes(v.value) ? v.value : "UNCHECKED", note: v.note || "" }; }
         const r = rep.researcher || {};
-        state = { who: [r.name, r.orcid && r.orcid.replace("https://orcid.org/", "ORCID ")].filter(Boolean).join(" · "), criteria: crit, flags, researcher: r, meta: { generated: rep.generated, tool_version: rep.tool_version, llm: rep.llm } };
+        state = { who: [r.name, r.orcid && r.orcid.replace("https://orcid.org/", "ORCID ")].filter(Boolean).join(" · "), criteria: crit, flags, researcher: r,
+          meta: { generated: rep.generated, tool_version: rep.tool_version, llm: rep.llm, source: rep.source }, evidence: rep.evidence || {} };
         save(); renderForm();
-        const idn = (rep.identity?.notes || []).map((n) => `<br><b>R7:</b> ${esc(n)}`).join("");
-        msg(`${t("imported")}${rep.summary ? `<br>${esc(rep.summary)}` : ""}${idn}`, idn ? "warn" : "");
-      } catch { msg(t("bad"), "err"); }
-      e.target.value = "";
-    };
-    rd.readAsText(f);
+  }
+
+  // ---------- in-browser lookup and screening (screen.js)
+  let ctrl = null;
+  function progress(text) { const p = $("#progress"); p.hidden = !text; p.textContent = text || ""; }
+  function candCard(a) {
+    const inst = (a.last_known_institutions || []).slice(0, 2).map((i) => i.display_name).join(", ");
+    const topics = (a.topics || []).slice(0, 2).map((x) => x.display_name).join(" · ");
+    const orcid = a.orcid ? RIE.short(a.orcid) : "";
+    return `<div class="cand"><div><b>${esc(a.display_name)}</b> <span class="small muted">${esc(RIE.short(a.id))}${orcid ? " · ORCID " + esc(orcid) : ""}</span>
+      <div class="small">${esc(inst || "—")}</div><div class="small muted">${a.works_count} ${t("works")} · ${a.cited_by_count} ${t("cites")}${topics ? " · " + esc(topics) : ""}</div></div>
+      <button type="button" class="btn" data-aid="${esc(RIE.short(a.id))}">${t("screen")}</button></div>`;
+  }
+  async function onSearch(e) {
+    e.preventDefault();
+    const qv = $("#q").value.trim(); if (!qv || ctrl) return;
+    $("#cands").innerHTML = ""; msg(""); progress(t("searching"));
+    try {
+      if (RIE.parseId(qv)) {
+        const a = await RIE.resolveAuthor(qv);
+        progress("");
+        $("#cands").innerHTML = a ? candCard(a) : `<p class="small">${t("none_found")}</p>`;
+      } else {
+        const list = await RIE.findAuthors(qv, 8);
+        progress("");
+        $("#cands").innerHTML = list.length ? list.map(candCard).join("") : `<p class="small">${t("none_found")}</p>`;
+      }
+    } catch (err) { progress(""); msg(esc(err.message), "err"); }
+  }
+  async function onScreen(e) {
+    const b = e.target.closest("button[data-aid]"); if (!b || ctrl) return;
+    ctrl = new AbortController();
+    $("#stop").hidden = false; $$("#cands button").forEach((x) => (x.disabled = true)); msg("");
+    try {
+      const author = await RIE.resolveAuthor(b.dataset.aid, { signal: ctrl.signal });
+      const rep = await RIE.run(author, { log: progress, signal: ctrl.signal });
+      for (const c of R.criteria) if (!rep.criteria[c.id]) rep.criteria[c.id] = { score: null, note: "", method: "manual-needed", needs_review: true };
+      for (const f of R.red_flags) if (!rep.flags[f.id]) rep.flags[f.id] = { value: "UNCHECKED", note: "" };
+      applyReport(rep);
+      $("#cands").innerHTML = ""; progress("");
+      const idn = (rep.identity?.notes || []).map((n) => `<br><b>R7:</b> ${esc(n)}`).join("");
+      msg(t("screened") + idn, idn ? "warn" : "");
+    } catch (err) {
+      msg(err.name === "AbortError" ? t("stopped") : esc(err.message), "err");
+      progress("");
+    } finally {
+      ctrl = null; $("#stop").hidden = true; $$("#cands button").forEach((x) => (x.disabled = false));
+    }
   }
 
   function onExport() {
