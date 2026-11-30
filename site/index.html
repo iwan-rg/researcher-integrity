@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Researcher Integrity Rubric</title>
 <meta name="description" content="A weighted rubric and scoring form for screening a researcher's public record for research-integrity risk.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -43,7 +43,7 @@
 
   <!-- SCORE -->
   <section id="tab-score" class="tab" hidden>
-    <form class="lookup card" id="lookup" autocomplete="off">
+    <form class="lookup card" id="lookup" autocomplete="off" action="javascript:void 0">
       <label class="lbl" for="q" data-i18n="find_h">Find a researcher</label>
       <div class="qrow">
         <input id="q" type="search" placeholder="ORCID, OpenAlex ID (A…) or name" aria-describedby="find-p">
@@ -124,7 +124,7 @@ python -m agent.evaluate --id 0000-0001-2345-6789 --no-llm  # data only, no API 
   </section>
 </main>
 <footer class="wrap foot small muted" data-i18n="foot">Triage instrument for hiring, promotion, collaboration and reviewer decisions. Not a finding of misconduct.</footer>
-<script src="screen.js"></script>
-<script src="app.js"></script>
+<script src="screen.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
