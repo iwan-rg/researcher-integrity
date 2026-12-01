@@ -306,7 +306,7 @@ def ring_test(author, works, ctx, n_papers=3, use_s2=True):
     shares = [max(p["cluster_share"] or 0, p.get("cluster_share_s2") or 0) for p in per_paper]
     worst = max(shares)
     desc = "; ".join(f"“{(p['title'] or '')[:60]}”: {p['cluster']}/{p['citers_openalex']} cluster-authored"
-                     + (f" (S2 {p['cluster_s2']}/{p['citers_s2']})" if 'citers_s2' in p else "") for p in per_paper)
+                     + (f" (S2 {p['cluster_s2']}/{p['citers_s2']})" if p.get('citers_s2') else "") for p in per_paper)
     if worst >= 0.20:
         s = 1  # 0 needs a human to confirm the ring; the R4 flag carries the block
     elif worst >= 0.15:
@@ -419,14 +419,17 @@ def venues(works):
             no_venue += 1
     recs = oa.sources(list(src_ids))
     retr = oa.venue_retraction_counts(list(src_ids))
-    rows, legit, rated = [], 0, 0
+    rows, legit, rated, repo = [], 0, 0, 0
     weighted_rate, weight = 0.0, 0
     for sid, n in src_ids.most_common():
         r = recs.get(sid, {})
         listed = r.get("listed_in") or []
         ok = bool(r.get("is_core") or r.get("is_in_doaj") or listed)
-        legit += n if ok else 0
-        rated += n
+        if r.get("type") == "repository":  # preprint servers are not venues in the rubric's sense
+            repo += n
+        else:
+            legit += n if ok else 0
+            rated += n
         rate = retr.get(sid, 0) / r["works_count"] if r.get("works_count") else None
         if rate is not None:
             weighted_rate += rate * n
@@ -438,7 +441,8 @@ def venues(works):
     share = legit / rated if rated else 0
     ev = {"venues": rows, "no_venue_works": no_venue}
     note = (f"{share:.0%} of {rated} venue-attributed works are in venues that are CWTS-core, DOAJ, or on national "
-            f"quality lists" + (f"; {no_venue} works have no venue in OpenAlex." if no_venue else "."))
+            f"quality lists" + (f" ({repo} preprint-repository records not counted)" if repo else "")
+            + (f"; {no_venue} works have no venue in OpenAlex." if no_venue else "."))
     if rated < 3:
         s41 = result(2, note + " Too few to judge.", ev)
     else:

@@ -42,8 +42,18 @@
       let r;
       try { r = await fetch(url, { signal }); calls++; } catch (e) { if (e.name === "AbortError") throw e; await sleep(1500 * (i + 1)); continue; }
       if (r.status === 404) { memo.set(url, null); return null; }
-      if (r.status === 429 || r.status >= 500) { await sleep(2000 * (i + 1)); continue; }
-      if (!r.ok) throw new Error(`${host} answered ${r.status}`);
+      if (r.status >= 500) { await sleep(2000 * (i + 1)); continue; }
+      if (r.status === 429) {
+        const body = await r.json().catch(() => ({}));
+        const budget = /budget|credit|limit/i.test(JSON.stringify(body)) && host.includes("openalex");
+        if (budget && r.headers.get("x-ratelimit-remaining-usd") === "0") throw new Error(
+          "OpenAlex's free daily budget for your network is used up (it is shared by everyone on the same IP address). It resets within 24 hours; try again later or from another network.");
+        await sleep(2000 * (i + 1)); continue;
+      }
+      if (!r.ok) {
+        const body = await r.json().catch(() => ({}));
+        throw new Error(`${host} answered ${r.status}${body.message ? ": " + String(body.message).split(". An AI agent")[0] : ""}`);
+      }
       const j = await r.json();
       memo.set(url, j);
       return j;
@@ -71,13 +81,15 @@
     const d = await getJSON(q(`${OA}/authors`, { search: name, per_page: n, select: "id,display_name,orcid,works_count,cited_by_count,last_known_institutions,topics,summary_stats" }), opts);
     return d ? d.results : [];
   }
+  // Page-number paging: OpenAlex now requires an API key for cursor paging past page 1 (401), while
+  // page=N works keyless up to 10,000 records. Caps here stay far below that.
   async function paged(filter, select, cap, opts) {
-    let out = [], cursor = "*";
-    while (out.length < cap && cursor) {
-      const d = await getJSON(q(`${OA}/works`, { filter, select, per_page: 200, cursor }), opts);
+    let out = [];
+    for (let page = 1; out.length < cap && page * 200 <= 10000; page++) {
+      const d = await getJSON(q(`${OA}/works`, { filter, select, per_page: 200, page }), opts);
       if (!d || !d.results.length) break;
       out = out.concat(d.results);
-      cursor = d.meta.next_cursor;
+      if (out.length >= d.meta.count) break;
     }
     return out.slice(0, cap);
   }
@@ -269,7 +281,7 @@
     }
     if (!tops.length || all < 10) return { r23: res(2, "Too few citing works to run the ring test."), r24: res(2, "Too few citing works to judge diversity."), r4: { value: "NO", note: "Ring test not applicable (few citers)." } };
     const worst = Math.max(...per.map((p) => Math.max(p.cluster_share || 0, p.cluster_share_s2 || 0)));
-    const desc = per.map((p) => `“${(p.title || "").slice(0, 60)}”: ${p.cluster}/${p.citers_openalex} cluster-authored` + ("citers_s2" in p ? ` (S2 ${p.cluster_s2}/${p.citers_s2})` : "")).join("; ");
+    const desc = per.map((p) => `“${(p.title || "").slice(0, 60)}”: ${p.cluster}/${p.citers_openalex} cluster-authored` + (p.citers_s2 ? ` (S2 ${p.cluster_s2}/${p.citers_s2})` : "")).join("; ");
     const s = worst >= 0.15 ? 1 : worst >= 0.10 ? 2 : worst >= 0.05 ? 3 : 4;
     const r23 = res(s, `Ring test on top ${per.length} papers — ${desc}. Highest cluster share ${pct(worst)} (cluster = ${ctx.cluster.size} frequent co-authors + self).`, { needs_review: worst >= 0.15, evidence: { cluster_roster: ctx.clusterNames, papers: per } });
     const r4 = { value: worst >= 0.20 ? "YES" : worst >= 0.15 ? "REVIEW" : "NO", note: `Highest cluster-authored citer share ${pct(worst)} (investigate at 15–20%).` };
@@ -313,17 +325,17 @@
     for (const w of works) { const s = venueOf(w).id; if (s) inc(ids, short(s)); else noVenue++; }
     const list = [...ids.keys()];
     const recs = await sources(list, opts), retr = await venueRetractions(list, opts);
-    const rows = []; let legit = 0, rated = 0, wr = 0, wt = 0;
+    const rows = []; let legit = 0, rated = 0, repo = 0, wr = 0, wt = 0;
     for (const [sid, n] of top(ids, ids.size)) {
       const r = recs[sid] || {};
       const ok = !!(r.is_core || r.is_in_doaj);
-      if (ok) legit += n; rated += n;
+      if (r.type === "repository") repo += n; else { if (ok) legit += n; rated += n; }
       const rate = r.works_count ? (retr[sid] || 0) / r.works_count : null;
       if (rate !== null) { wr += rate * n; wt += n; }
       rows.push({ venue: r.display_name || sid, type: r.type, papers: n, publisher: r.host_organization_name, is_core: r.is_core, in_doaj: r.is_in_doaj, retracted: retr[sid] || 0, works: r.works_count, retraction_rate: rate });
     }
     const share = rated ? legit / rated : 0;
-    const note = `${pct(share)} of ${rated} venue-attributed works are in venues that are CWTS-core or in DOAJ` + (noVenue ? `; ${noVenue} works have no venue in OpenAlex.` : ".");
+    const note = `${pct(share)} of ${rated} venue-attributed works are in venues that are CWTS-core or in DOAJ` + (repo ? ` (${repo} preprint-repository records not counted)` : "") + (noVenue ? `; ${noVenue} works have no venue in OpenAlex.` : ".");
     const s41 = rated < 3 ? res(2, note + " Too few to judge.") : res(share >= 0.9 ? 4 : share >= 0.7 ? 3 : share >= 0.5 ? 2 : 1, note + " Not being listed is not proof of a predatory venue; check the low-share venues by hand.", { needs_review: share < 0.5 });
     const avg = wt ? wr / wt : null;
     const hot = rows.filter((r) => (r.retraction_rate || 0) >= 0.02 && r.retracted >= 20);
